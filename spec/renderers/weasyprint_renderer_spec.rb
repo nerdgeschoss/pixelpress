@@ -36,8 +36,6 @@ describe Pixelpress::WeasyPrintRenderer do
     rendered = renderer.render(input)
     reader = PDF::Reader.new(rendered)
 
-    FileUtils.cp(rendered, "/Users/daniel/dev/nerdgeschoss/example.pdf")
-
     expect(reader.metadata).to include("<rdf:RDF")
   end
 
