@@ -30,7 +30,7 @@ describe Pixelpress::WeasyPrintRenderer do
 
   it "can attach ZUGFeRD data" do
     renderer.attach_zugferd_data(
-      data: File.read(File.join(spec_root, "fixtures/zugferd_example.xml"))
+      data: File.read(File.join(spec_root, "fixtures/factur-x.xml"))
     )
 
     rendered = renderer.render(input)
