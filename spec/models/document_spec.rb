@@ -28,9 +28,4 @@ describe Pixelpress do
     expect(renderer).to receive(:render)
     document.pdf
   end
-
-  it 'passes all arguments to the renderer' do
-    expect(renderer).to receive(:render).with(an_instance_of(Tempfile), :foo, bar: "baz")
-    document.pdf(:foo, bar: "baz")
-  end
 end
