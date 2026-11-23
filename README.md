@@ -87,7 +87,7 @@ class InvoicePrinter < ApplicationPrinter
   def customer_invoice
     renderer.set_flags(
       attachment: "factur-x.xml",
-      attachment_relationship: "Data",
+      attachment_relationship: "Alternative",
       xmp_metadata: "rdf.xml",
       pdf_variant: "pdf/a-3a"
     )
@@ -95,6 +95,12 @@ class InvoicePrinter < ApplicationPrinter
     # rest of your code here
   end
 end
+```
+
+Which gets transformed to:
+
+```sh
+weasyprint --attachment "factur-x.xml" --attachment-relationship "Data" --xmp-metadata "rdf.xml" --pdf-variant "pdf/a-3a"
 ```
 
 If you want to include ZUGFeRD data for electronic invoices, you can use this shortcut:
@@ -110,11 +116,7 @@ class InvoicePrinter < ApplicationPrinter
 end
 ```
 
-Which gets transformed to:
-
-```sh
-weasyprint --attachment "factur-x.xml" --attachment-relationship "Data" --xmp-metadata "rdf.xml" --pdf-variant "pdf/a-3a"
-```
+This is basically equivalent to the example above. Pixelpress will attach the provided data as `factur-x.xml` and refer to it from a `rdf.xml` that it generates for you.
 
 ## Development
 
