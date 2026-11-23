@@ -21,6 +21,7 @@ You'll also need [WeasyPrint](https://weasyprint.org/). It needs to be installed
 ## Usage
 
 Run the printer generator providing the name of your printer with methods to be generated:
+
 ```bash
 rails generate pixelpress:printer NAME [method_name1 method_name2 ...] [options]
 ```
@@ -47,7 +48,7 @@ class InvoicePrinter < ApplicationPrinter
 end
 ```
 
-The command will also generate corresponding templates  as `.pdf.erb` files located in `app/views/printers/invoice/`:
+The command will also generate corresponding templates as `.pdf.erb` files located in `app/views/printers/invoice/`:
 
 - `customer_invoice.pdf.erb`
 - `delivery_document.pdf.erb`
@@ -82,12 +83,31 @@ end
 You can also pass additional arguments to the underlying renderer, if it supports it. For example, to pass CLI flags to WeasyPrint, you can do:
 
 ```ruby
-document.pdf(flags: {
-  attachment: "factur-x.xml",
-  attachment_relationship: "Data",
-  xmp_metadata: "rdf.xml",
-  pdf_variant: "pdf/a-3a"
-})
+class InvoicePrinter < ApplicationPrinter
+  def customer_invoice
+    renderer.set_flags(
+      attachment: "factur-x.xml",
+      attachment_relationship: "Data",
+      xmp_metadata: "rdf.xml",
+      pdf_variant: "pdf/a-3a"
+    )
+
+    # rest of your code here
+  end
+end
+```
+
+If you want to include ZUGFeRD data for electronic invoices, you can use this shortcut:
+
+```rb
+class InvoicePrinter < ApplicationPrinter
+  def customer_invoice
+    zugferd_data = generate_zugferd_data.to_s # this is on you
+    renderer.attach_zugferd_data(data: zugferd_data)
+
+    # rest of your code here
+  end
+end
 ```
 
 Which gets transformed to:
@@ -105,7 +125,6 @@ To install this gem onto your local machine, run `bundle exec rake install`. To 
 ## Contributing
 
 Bug reports and pull requests are welcome on GitHub at https://github.com/Alex/pixelpress.
-
 
 ## License
 
