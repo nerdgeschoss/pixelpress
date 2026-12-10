@@ -24,4 +24,15 @@ describe Pixelpress::Base do
   it 'checks if the file name of pdf is correct' do
     expect(document.filename).to eq 'sasha'
   end
+
+  class LayoutPrinter < Pixelpress::Base
+    layout 'printer'
+
+    def invoice
+    end
+  end
+
+  it 'renders the layout' do
+    expect(LayoutPrinter.invoice.html).to include '<main class="printer-layout">Invoice with layout'
+  end
 end
