@@ -1,12 +1,11 @@
 require 'spec_helper'
 
 describe Pixelpress::Base do
-  let(:renderer) { Pixelpress::TestRenderer.new }
   let(:document) { InvoicePrinter.invoice }
 
-  before(:each) do
+  before do
+    allow_any_instance_of(InvoicePrinter).to receive(:renderer) { Pixelpress::TestRenderer.new}
     ActionController::Base.append_view_path File.join(spec_root)
-    InvoicePrinter.renderer = renderer
   end
 
   class InvoicePrinter < Pixelpress::Base

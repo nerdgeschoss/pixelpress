@@ -1,9 +1,13 @@
 module Pixelpress
   module Rendering
     extend ActiveSupport::Concern
-    
+
     included do
-      class_attribute :renderer, default: WeasyPrintRenderer.new
+      attr_reader :renderer
+
+      def initialize(renderer: nil)
+        @renderer = renderer || WeasyPrintRenderer.new
+      end
 
       def document
         @document ||= begin
@@ -15,8 +19,6 @@ module Pixelpress
       end
 
       protected
-      
-      delegate :renderer, to: :class
 
       def template
         ['printers', controller_path.sub('_printer', ''), @template_name].join('/')
