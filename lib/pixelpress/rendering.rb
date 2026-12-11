@@ -6,6 +6,7 @@ module Pixelpress
       attr_reader :renderer
 
       def initialize(renderer: nil)
+        super()
         @renderer = renderer || WeasyPrintRenderer.new
       end
 
